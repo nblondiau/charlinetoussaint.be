@@ -152,11 +152,12 @@ h3 {
   color: inherit;
 }
 
-.site-header__info:hover,
+/* No underline on hover: the header mark stays quiet, the square is the cue.
+   Keyboard focus still needs to be visible, so it gets an outline instead. */
 .site-header__info:focus-visible {
-  text-decoration: underline;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
-
 .site-footer {
   margin-top: 6rem;
   border-top: 1px solid var(--rule);

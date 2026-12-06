@@ -112,13 +112,6 @@ h3,
   background: var(--yellow);
 }
 
-/* The square keeps its colour on hover and on the current page: only the word
-   reacts, with the underline set in main.css. */
-.site-header__info:hover::before,
-.site-header__info:focus-visible::before {
-  background: var(--yellow);
-}
-
 /* Album grid: masonry plates, each ruled above, coloured square in the title */
 
 .intro {
