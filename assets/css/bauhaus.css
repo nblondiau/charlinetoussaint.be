@@ -112,17 +112,11 @@ h3,
   background: var(--yellow);
 }
 
-/* Hover and keyboard focus swap the square for the ink colour, like the album
-   squares do; the current page keeps it inked. */
-.site-header__info:hover,
-.site-header__info:focus-visible {
-  text-decoration: none;
-}
-
+/* The square keeps its colour on hover and on the current page: only the word
+   reacts, with the underline set in main.css. */
 .site-header__info:hover::before,
-.site-header__info:focus-visible::before,
-.site-header__info[aria-current="page"]::before {
-  background: var(--ink);
+.site-header__info:focus-visible::before {
+  background: var(--yellow);
 }
 
 /* Album grid: masonry plates, each ruled above, coloured square in the title */
