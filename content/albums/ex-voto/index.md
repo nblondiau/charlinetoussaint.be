@@ -2,7 +2,7 @@
 title: "Ex-voto (zone refuge)"
 subtitle: "Travail collectif avec les MSP les Maisons de l'Othée, Leuze-en-Hainaut, 2025-2026"
 weight: 1
-cover: "01-bocal-dore.jpg"
+cover: "01a-bocal-dore.jpg"
 ---
 
 En 2025, les Maisons de l'Othée — Maisons de Soins Psychiatriques de Leuze-en-Hainaut — ont fêté leurs 25 ans. Pour célébrer cet anniversaire, plusieurs activités et événements festifs ont jalonné l'année, et se sont prolongés en 2026.
