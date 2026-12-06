@@ -3,6 +3,12 @@
 - **Keep it simple, stupid (KISS)** — Favor the simplest solution that works. Avoid unnecessary abstraction, over-engineering, or cleverness.
 - **Bottom Line Up Front (BLUF)** — Begin every message (explanations, status updates, answers, commit messages) with its key information: state the conclusion or answer first, then follow with the supporting detail, as in the journalistic inverted-pyramid style. Do not build up to the point with a lengthy preamble or background.
 
+## Images
+
+Strip the metadata from every photo added to the site before committing it: no EXIF (camera, dates, serial numbers), no GPS, no maker notes. Normalise the orientation first (bake the rotation into the pixels) so dropping the `Orientation` tag does not leave the photo sideways. Camera originals arrive landscape with an `Orientation` tag more often than not.
+
+Whoever strips the metadata does not encode blindly: re-save at high quality (`quality=92`, `subsampling=0`) and check afterwards that `getexif()` comes back empty.
+
 ## Split Commits
 
 Prefer small, focused commits over large monolithic ones. Each commit should represent a single logical change.
