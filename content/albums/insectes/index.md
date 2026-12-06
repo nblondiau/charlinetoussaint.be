@@ -1,6 +1,6 @@
 ---
 title: "Insectes"
-weight: 5
+weight: 6
 cover: "04-scarab.jpg"
 captions:
   "01-scarab2.jpg": "Scarab 2"

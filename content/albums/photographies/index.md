@@ -1,6 +1,6 @@
 ---
 title: "Photographies"
-weight: 2
+weight: 3
 cover: "03-twins.jpg"
 captions:
   "01-titi.jpg": "Titi"

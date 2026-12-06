@@ -1,6 +1,6 @@
 ---
 title: "Poupées"
-weight: 12
+weight: 13
 cover: "15-doll-15.jpg"
 captions:
   "01-doll-1.jpg": "Cheval rouge"

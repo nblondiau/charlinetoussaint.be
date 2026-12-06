@@ -1,6 +1,6 @@
 ---
 title: "Organes"
-weight: 6
+weight: 7
 cover: "01-genitals-1.jpg"
 captions:
   "01-genitals-1.jpg": "Genitals F"

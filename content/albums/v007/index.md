@@ -1,6 +1,6 @@
 ---
 title: "V007"
-weight: 13
+weight: 14
 # The cover is also the video's poster (layouts/albums/single.html).
 cover: "cover.png"
 # The cascade in content/albums/_index.md leaves page resources unpublished; the

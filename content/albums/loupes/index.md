@@ -1,5 +1,5 @@
 ---
 title: "Loupes"
-weight: 10
+weight: 11
 cover: "02-b-detail.jpg"
 ---

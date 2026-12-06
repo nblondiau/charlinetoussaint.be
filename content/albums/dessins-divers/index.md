@@ -1,6 +1,6 @@
 ---
 title: "Divers"
-weight: 3
+weight: 4
 cover: "05-10.jpg"
 captions:
   "01-6.jpg": "Méduse"
