@@ -210,6 +210,12 @@ main {
   margin-top: 0;
 }
 
+/* A subtitle followed by body copy: without this the prose's `:first-child`
+   rule leaves the first paragraph glued to the subtitle line. */
+.page-header__subtitle + .prose {
+  margin-top: 1.25rem;
+}
+
 .prose h2 {
   margin-top: 2.5rem;
 }
