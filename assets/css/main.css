@@ -141,6 +141,22 @@ h3 {
   letter-spacing: 0.04em;
 }
 
+/* Second mark of the header, calmer than the wordmark: the link to the
+   standalone Informations page. */
+.site-header__info {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-header__info:hover,
+.site-header__info:focus-visible {
+  text-decoration: underline;
+}
+
 .site-footer {
   margin-top: 6rem;
   border-top: 1px solid var(--rule);

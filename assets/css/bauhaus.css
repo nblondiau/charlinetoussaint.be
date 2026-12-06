@@ -92,6 +92,39 @@ h3,
   background: var(--ink);
 }
 
+/* Second plate of the header: a coloured square, then the word, in the same
+   idiom as the square in front of every album title. Yellow on purpose — it is
+   the only colour that never matches an album accent. */
+.site-header__info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.site-header__info::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--yellow);
+}
+
+/* Hover and keyboard focus swap the square for the ink colour, like the album
+   squares do; the current page keeps it inked. */
+.site-header__info:hover,
+.site-header__info:focus-visible {
+  text-decoration: none;
+}
+
+.site-header__info:hover::before,
+.site-header__info:focus-visible::before,
+.site-header__info[aria-current="page"]::before {
+  background: var(--ink);
+}
+
 /* Album grid: masonry plates, each ruled above, coloured square in the title */
 
 .intro {
