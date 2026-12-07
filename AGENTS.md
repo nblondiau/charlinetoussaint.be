@@ -9,6 +9,8 @@ Strip the metadata from every photo added to the site before committing it: no E
 
 Whoever strips the metadata does not encode blindly: re-save at high quality (`quality=92`, `subsampling=0`) and check afterwards that `getexif()` comes back empty.
 
+Do not commit sources wider than 2880 px. The site never asks for more: the lightbox links the 1440 px resize and offers a 2880 px copy for high-density screens (`layouts/albums/single.html`), so bigger pixels cost repository size and build time and are never served. Downscale such a photo once with Lanczos and re-encode at the quality above. Resizing is not exempt from the check above: if the re-encode ends up larger than the original file, keep the smaller one.
+
 ## Split Commits
 
 Prefer small, focused commits over large monolithic ones. Each commit should represent a single logical change.
