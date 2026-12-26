@@ -3,23 +3,29 @@
 
        Usage: {{ partial "email.html" site.Params.email }}
 
-       The address is base64'd at build time into `data-mail`; the inline script
-       below turns the element into a real mailto: link (with a prefilled
-       subject) and prints the address. Without JS the element stays plain text
-       ("Écrire un courriel"), so no dead link is shown. `rel="nofollow"` keeps
-       it out of link graphs.
+       The address is split at `@` and each half reversed at build time into
+       `data-user` and `data-domain` (no base64: scrapers recognise and decode
+       that too easily); the inline script below reverses them back, turns the
+       element into a real mailto: link (with a prefilled subject) and prints
+       the address. Without JS the element stays plain text ("Écrire un
+       courriel"), so no dead link is shown. `rel="nofollow"` keeps it out of
+       link graphs.
 
        The subject is configurable via `emailSubject` in hugo.toml. */ -}}
 {{- with . -}}
 {{- $subject := site.Params.emailSubject | default (printf "Site %s" site.Title) -}}
+{{- $parts := split . "@" -}}
+{{- $user := delimit (collections.Reverse (split (index $parts 0) "")) "" -}}
+{{- $domain := delimit (collections.Reverse (split (index $parts 1) "")) "" -}}
 <p class="site-footer__contact">
-  <a class="site-footer__email" data-mail="{{ . | encoding.Base64Encode }}" data-subject="{{ $subject }}">Écrire un courriel</a>
+  <a class="site-footer__email" data-user="{{ $user }}" data-domain="{{ $domain }}" data-subject="{{ $subject }}">Écrire un courriel</a>
 </p>
 <script>
   (function () {
-    var links = document.querySelectorAll('.site-footer__email[data-mail]');
+    var links = document.querySelectorAll('.site-footer__email[data-user][data-domain]');
     for (var i = 0; i < links.length; i++) {
-      var address = atob(links[i].getAttribute('data-mail'));
+      var flip = function (s) { return s.split('').reverse().join(''); };
+      var address = flip(links[i].getAttribute('data-user')) + '@' + flip(links[i].getAttribute('data-domain'));
       var subject = links[i].getAttribute('data-subject');
       links[i].setAttribute('href', 'mailto:' + address + (subject ? '?subject=' + encodeURIComponent(subject) : ''));
       links[i].setAttribute('rel', 'nofollow');
